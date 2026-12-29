@@ -55,3 +55,24 @@ Comprehensive step-by-step guides, configuration files, and implementation detai
 A practical video walkthrough demonstrating the entire project lifecycle—from attack simulation and real-time SIEM log processing to alert dispatch, triage, and infrastructure metrics—is available here:
 
 - **[SOC Homelab Project Walkthrough Video (Google Drive)](https://drive.google.com/file/d/1skZ_Gaz0cTB10CHIhB519Be2ywq2TXpl/view?usp=sharing)**
+
+---
+
+## Phase 2 – Multi-Layer SOC Monitoring and Threat Detection
+
+While **Phase 1** establishes the core distributed Splunk SIEM pipeline (Heavy Forwarder, Indexer, Search Head), log forwarding, alerting, and infrastructure metrics, **Phase 2** extends the homelab into a multi-layer monitoring environment by adding network intrusion detection and endpoint security monitoring.
+
+### Overview & Technologies
+
+- **Splunk Enterprise**: Distributed log collection and analysis across Ubuntu01 (Heavy Forwarder), Ubuntu02 (Indexer), and Windows 11 (Search Head).
+- **Snort 3**: Network Intrusion Detection System (NIDS) deployed on Ubuntu01 (`enp0s8`) to inspect Host-Only network traffic and generate JSON-formatted alerts (`alert_json.txt`) forwarded to Splunk.
+- **Wazuh**: Endpoint security monitoring platform (Manager, Indexer, and Dashboard on Ubuntu01; Wazuh Agents on Ubuntu01, Ubuntu02, and Windows 11) for endpoint telemetry and authentication monitoring.
+
+> **Architecture Note:** Splunk Enterprise and Wazuh operate as separate monitoring platforms in this setup; there is no direct Wazuh-to-Splunk integration.
+
+### Phase 2 Documentation & Demonstrations
+
+- **[Phase 2 Project Documentation (PDF)](Phase-2/Documentation/Multi-Layer%20SOC%20Monitoring%20and%20Threat%20Detection.pdf)**: Complete Phase 2 architecture, VM/IP specifications, tool configurations, monitoring workflows, and results.
+- **[Phase 2 Demonstration Videos (README)](Phase-2/Video/README.md)**: Step-by-step workflows and Google Drive links for the two practical demonstrations:
+  1. **Nmap Port Scan Detection Using Snort 3 and Splunk**: Simulates a TCP SYN scan from Kali Linux against Ubuntu01 (`192.168.56.103`), triggers Snort 3 custom rule `SID 1000002`, and verifies the forwarded JSON alert in the Splunk `snort` index.
+  2. **SSH Failed Authentication Monitoring Using Splunk and Wazuh**: Simulates repeated failed SSH login attempts against Ubuntu01 (`192.168.56.103`), verifies `/var/log/auth.log` entries via Splunk SPL queries, and reviews corresponding endpoint findings from Wazuh Agent ID `003` in the Wazuh Dashboard.
